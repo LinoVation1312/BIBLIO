@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibliographie</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<script src="https://js.puter.com/v2/"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+<script>
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea']},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#111110;--bg2:#1a1918;--bg3:#232220;--bg4:#2c2b29;--bg5:#343330;
+  --text:#e8e6de;--text2:#9c9a92;--text3:#5c5b55;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.14);
+  --accent:#5b8ef5;--accent-bg:rgba(91,142,245,0.12);
+  --green:#4ade80;--green-bg:rgba(74,222,128,0.1);
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,0.1);
+  --purple:#a78bfa;--purple-bg:rgba(167,139,250,0.12);
+  --r:7px;--rlg:12px;
+}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+html,body{height:100%;overflow:hidden;}
+body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;}
+
+/* ── Topbar ── */
+.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0;flex-wrap:wrap;}
+.logo{font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:var(--text);}
+.logo em{color:var(--accent);font-style:normal;}
+.sep{width:1px;height:18px;background:var(--border2);flex-shrink:0;}
+.search-w{flex:1;min-width:140px;position:relative;}
+.search-w input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:6px 10px 6px 28px;font-size:12.5px;color:var(--text);font-family:inherit;outline:none;transition:border-color .15s;}
+.search-w input:focus{border-color:var(--border2);}
+.search-w::before{content:'⌕';position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px;pointer-events:none;}
+.chip{padding:4px 11px;border-radius:20px;font-size:12px;border:1px solid var(--border);background:transparent;color:var(--text3);cursor:pointer;transition:all .15s;white-space:nowrap;}
+.chip:hover{color:var(--text2);border-color:var(--border2);}
+.chip.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent);}
+.btn{border:1px solid var(--border2);border-radius:var(--r);padding:6px 12px;font-size:12px;font-family:inherit;color:var(--text2);background:var(--bg3);cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btn:hover{background:var(--bg4);color:var(--text);}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;}
+.btn-accent:hover{opacity:.88;}
+.btn-sm{padding:4px 9px;font-size:11.5px;}
+.count{font-size:11.5px;color:var(--text3);white-space:nowrap;}
+
+/* ── Layout ── */
+.main{display:flex;flex:1;overflow:hidden;min-height:0;}
+
+/* ── Left list ── */
+.left{width:300px;flex-shrink:0;border-right:1px solid var(--border);display:flex;flex-direction:column;background:var(--bg2);}
+.list{overflow-y:auto;flex:1;}
+.list::-webkit-scrollbar{width:4px;}
+.list::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:4px;}
+.ref-item{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s;position:relative;}
+.ref-item:hover{background:var(--bg3);}
+.ref-item.active{background:var(--bg4);border-left:2px solid var(--accent);}
+.sdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.dot-unread{background:var(--text3);}
+.dot-read{background:var(--green);}
+.dot-cited{background:var(--accent);}
+.ri-body{flex:1;min-width:0;}
+.ri-title{font-size:12.5px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:2px;}
+.ri-authors{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ri-foot{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;}
+.tag{font-size:10px;padding:1px 6px;border-radius:8px;font-weight:500;}
+.tag-j{background:var(--bg5);color:var(--text2);}
+.tag-pdf{background:var(--green-bg);color:var(--green);}
+.tag-ai{background:var(--purple-bg);color:var(--purple);}
+.empty-list{padding:2rem;text-align:center;color:var(--text3);font-size:12.5px;}
+
+/* ── Right ── */
+.right{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text3);}
+.welcome-icon{font-size:36px;margin-bottom:6px;}
+
+/* Detail header */
+.dhead{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap;background:var(--bg2);}
+.dhead-title{font-size:13px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.tab-btn{padding:5px 11px;border-radius:6px;font-size:12px;border:1px solid transparent;background:transparent;color:var(--text3);cursor:pointer;font-family:inherit;transition:all .15s;}
+.tab-btn:hover{color:var(--text2);}
+.tab-btn.on{background:var(--bg4);border-color:var(--border);color:var(--text);font-weight:500;}
+.tab-content{flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0;}
+
+/* PDF */
+.pdf-drop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;margin:24px;border:2px dashed var(--border2);border-radius:var(--rlg);color:var(--text2);cursor:pointer;transition:all .2s;}
+.pdf-drop:hover,.pdf-drop.drag{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);}
+.pdf-drop-icon{font-size:48px;filter:grayscale(.3);}
+.pdf-drop-label{font-size:15px;font-weight:600;color:var(--text);}
+.pdf-drop-sub{font-size:12.5px;color:var(--text3);}
+.pdf-toolbar{padding:8px 14px;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center;flex-shrink:0;background:var(--bg2);}
+.pdf-toolbar input[type=number]{width:52px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:4px 6px;font-size:12px;text-align:center;font-family:inherit;color:var(--text);outline:none;transition:border-color .15s;}
+.pdf-toolbar input[type=number]:focus{border-color:var(--border2);}
+.pdf-toolbar .sep-v{width:1px;height:18px;background:var(--border2);flex-shrink:0;margin:0 2px;}
+.pdf-page-info{font-size:12px;color:var(--text3);white-space:nowrap;min-width:44px;}
+.pdf-zoom-label{font-size:11px;color:var(--text3);min-width:32px;text-align:center;}
+.pdf-wrap{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:20px 24px;background:var(--bg);gap:0;}
+.pdf-wrap::-webkit-scrollbar{width:6px;height:6px;}
+.pdf-wrap::-webkit-scrollbar-thumb{background:var(--bg5);border-radius:4px;}
+.pdf-wrap::-webkit-scrollbar-track{background:transparent;}
+#pdf-canvas{box-shadow:0 6px 32px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.4);border-radius:2px;max-width:100%;display:block;}
+
+/* Notes area */
+.notes-area{flex:1;display:flex;flex-direction:column;padding:16px;gap:10px;overflow:hidden;}
+.notes-toolbar{display:flex;gap:8px;align-items:center;flex-shrink:0;}
+.notes-toolbar .label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);}
+.notes-split{flex:1;display:flex;gap:12px;min-height:0;overflow:hidden;}
+.notes-left{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0;}
+.notes-right{flex:1;overflow-y:auto;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px;font-size:13.5px;line-height:1.8;color:var(--text);}
+.notes-right::-webkit-scrollbar{width:4px;}
+.notes-right::-webkit-scrollbar-thumb{background:var(--bg5);}
+textarea.ta{flex:1;width:100%;resize:none;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-size:13px;font-family:'JetBrains Mono',monospace;color:var(--text);line-height:1.7;outline:none;transition:border-color .15s;}
+textarea.ta:focus{border-color:var(--border2);}
+.ai-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.75;white-space:pre-wrap;}
+.ai-loading{display:flex;align-items:center;gap:8px;color:var(--text3);font-size:13px;}
+.spinner{width:14px;height:14px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Info */
+.info-area{flex:1;overflow-y:auto;padding:16px 20px;}
+.info-area::-webkit-scrollbar{width:4px;}
+.info-area::-webkit-scrollbar-thumb{background:var(--bg5);}
+.if{margin-bottom:12px;}
+.if label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:4px;}
+.if input,.if textarea,.if select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:13px;color:var(--text);font-family:inherit;outline:none;transition:border-color .15s;}
+.if input:focus,.if textarea:focus{border-color:var(--border2);}
+.if textarea{resize:vertical;min-height:50px;}
+.if2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.status-row{display:flex;gap:7px;}
+.ssel{padding:5px 13px;border-radius:20px;font-size:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text3);cursor:pointer;transition:all .15s;font-family:inherit;font-weight:500;}
+.ssel.on-unread{background:var(--bg5);color:var(--text2);border-color:var(--border2);}
+.ssel.on-read{background:var(--green-bg);color:var(--green);border-color:rgba(74,222,128,.3);}
+.ssel.on-cited{background:var(--accent-bg);color:var(--accent);border-color:rgba(91,142,245,.3);}
+.bib-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:12px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text3);white-space:pre-wrap;line-height:1.7;margin-top:4px;}
+
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--rlg);width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;}
+.modal-head{padding:13px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13.5px;}
+.modal-body{padding:16px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:11px;}
+.modal-body input,.modal-body select,.modal-body textarea{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;font-size:13px;color:var(--text);font-family:inherit;outline:none;transition:border-color .15s;}
+.modal-body input:focus,.modal-body textarea:focus{border-color:var(--border2);}
+.modal-foot{padding:11px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+label.ml{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:4px;}
+
+code{font-family:'JetBrains Mono',monospace;background:var(--bg4);padding:1px 5px;border-radius:4px;font-size:11.5px;}
+
+/* Markdown rendered */
+.notes-right h2{font-size:15px;font-weight:700;color:var(--accent);margin:16px 0 5px;border-bottom:1px solid var(--border);padding-bottom:3px;}
+.notes-right h3{font-size:14px;font-weight:600;margin:12px 0 3px;color:var(--text);}
+.notes-right p{margin:0 0 8px;font-size:13px;line-height:1.75;}
+.notes-right ul,.notes-right ol{margin:0 0 8px 18px;font-size:13px;line-height:1.7;}
+.notes-right strong{color:var(--text);font-weight:600;}
+.notes-right em{color:var(--text2);}
+#synth-render{padding:14px;overflow-y:auto;}
+
+#toast{position:fixed;bottom:18px;right:18px;background:var(--text);color:var(--bg);padding:9px 15px;border-radius:var(--r);font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:999;}
+#toast.show{opacity:1;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">Biblio<em>.</em></div>
+  <div class="sep"></div>
+  <div class="search-w"><input type="text" id="search" placeholder="Rechercher titre, auteur..." oninput="renderList()"></div>
+  <div class="chip on"  onclick="setFilter('all',this)">Toutes</div>
+  <div class="chip" onclick="setFilter('unread',this)">Non lues</div>
+  <div class="chip" onclick="setFilter('read',this)">Lues</div>
+  <div class="chip" onclick="setFilter('cited',this)">Citées</div>
+  <span class="count" id="count-lbl">—</span>
+  <div class="sep"></div>
+  <button class="btn" onclick="openLatex()">⬇ .bib</button>
+  <button class="btn" onclick="exportJSON()">⬇ JSON</button>
+  <button class="btn" onclick="importClick()">⬆ JSON</button>
+  <button class="btn btn-accent" onclick="openAdd()">+ Ajouter</button>
+  <select id="puter-model-select" class="btn" style="cursor:pointer;padding:6px 8px;" title="Modèle Claude via Puter.js">
+    <option value="claude-sonnet-4-6">Sonnet 4.6 ⚡</option>
+    <option value="claude-haiku-4-5">Haiku 4.5 🚀</option>
+    <option value="claude-opus-4-6">Opus 4.6 🧠</option>
+  </select>
+  <button class="btn" id="puter-auth-btn" onclick="puterLogin()" title="Connexion Puter">🔑 Puter</button>
+  <button class="btn" onclick="openSettings()" title="Paramètres">⚙️</button>
+  <input type="file" id="import-file" accept=".json" style="display:none" onchange="importJSON(event)">
+</div>
+
+<div class="main">
+  <div class="left">
+    <div class="list" id="ref-list"></div>
+  </div>
+  <div class="right" id="right">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">📖</div>
+      <p style="font-size:14px;font-weight:500;color:var(--text2)">Sélectionnez une référence</p>
+      <p style="font-size:12.5px">ou cliquez sur + Ajouter</p>
+    </div>
+    <div id="detail" style="display:none;flex-direction:column;flex:1;overflow:hidden;min-height:0;">
+      <div class="dhead">
+        <div class="dhead-title" id="dhead-title"></div>
+        <button class="tab-btn on" id="tbtn-pdf"      onclick="setTab('pdf')">PDF</button>
+        <button class="tab-btn"    id="tbtn-synth"    onclick="setTab('synth')">Synthèse</button>
+        <button class="tab-btn"    id="tbtn-formulas" onclick="setTab('formulas')">Formules</button>
+        <button class="tab-btn"    id="tbtn-info"     onclick="setTab('info')">Infos</button>
+        <button class="btn btn-sm" style="color:var(--text3)" onclick="deleteRef(activeId)">Supprimer</button>
+      </div>
+      <div class="tab-content" id="tab-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add modal -->
+<div class="modal-bg" id="add-modal" style="display:none" onclick="if(event.target===this)closeAdd()">
+  <div class="modal">
+    <div class="modal-head">Nouvelle référence <button class="btn btn-sm" onclick="closeAdd()">✕</button></div>
+    <div class="modal-body">
+      <div><label class="ml">Titre *</label><input type="text" id="m-title" placeholder="Titre de l'article"></div>
+      <div class="fg2">
+        <div><label class="ml">Auteurs</label><input type="text" id="m-authors" placeholder="Dupont A., Martin B."></div>
+        <div><label class="ml">Année</label><input type="number" id="m-year" placeholder="2024"></div>
+      </div>
+      <div class="fg2">
+        <div><label class="ml">Journal / Conférence</label><input type="text" id="m-journal" placeholder="J. Acoust. Soc. Am."></div>
+        <div><label class="ml">DOI</label><input type="text" id="m-doi" placeholder="10.xxxx/..."></div>
+      </div>
+      <div><label class="ml">Mots-clés (virgules)</label><input type="text" id="m-kw" placeholder="STL, acoustique, vibration"></div>
+      <div><label class="ml">Statut initial</label>
+        <select id="m-status"><option value="unread">Non lu</option><option value="read">Lu</option><option value="cited">Cité</option></select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeAdd()">Annuler</button>
+      <button class="btn btn-accent" onclick="addRef()">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- LaTeX / BibTeX modal -->
+<div class="modal-bg" id="latex-modal" style="display:none" onclick="if(event.target===this)document.getElementById('latex-modal').style.display='none'">
+  <div class="modal" style="max-width:680px;">
+    <div class="modal-head">Export BibTeX — references.bib <button class="btn btn-sm" onclick="document.getElementById('latex-modal').style.display='none'">✕</button></div>
+    <div class="modal-body">
+      <p style="font-size:12.5px;color:var(--text2)">Ajoutez ce fichier à votre projet LaTeX et compilez avec :<br>
+        <code>pdflatex main</code> → <code>bibtex main</code> → <code>pdflatex main</code> → <code>pdflatex main</code><br>
+        Dans votre <code>.tex</code> : <code>\bibliography{references}</code> et <code>\bibliographystyle{plain}</code>
+      </p>
+      <div class="bib-box" id="bib-content" style="max-height:380px;overflow-y:auto;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="copyBib()">Copier</button>
+      <button class="btn btn-accent" onclick="downloadBib()">⬇ references.bib</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export PDF modal -->
+<div class="modal-bg" id="export-modal" style="display:none" onclick="if(event.target===this)closeExportPdf()">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-head">⬇ Exporter en PDF <button class="btn btn-sm" onclick="closeExportPdf()">✕</button></div>
+    <div class="modal-body" style="gap:10px;">
+      <p style="font-size:12.5px;color:var(--text2);">Choisissez le contenu à inclure dans l'export :</p>
+      <button class="btn" style="width:100%;padding:12px;font-size:13px;text-align:left;" onclick="doExportPdf('synth')">
+        📝 <strong>Synthèse uniquement</strong><br>
+        <span style="font-size:11.5px;color:var(--text3);margin-left:24px;">Texte Markdown rendu, mis en page</span>
+      </button>
+      <button class="btn" style="width:100%;padding:12px;font-size:13px;text-align:left;" onclick="doExportPdf('formulas')">
+        🔢 <strong>Formules uniquement</strong><br>
+        <span style="font-size:11.5px;color:var(--text3);margin-left:24px;">Équations LaTeX rendues par MathJax</span>
+      </button>
+      <button class="btn btn-accent" style="width:100%;padding:12px;font-size:13px;text-align:left;" onclick="doExportPdf('both')">
+        📄 <strong>Synthèse + Formules</strong><br>
+        <span style="font-size:11.5px;opacity:.8;margin-left:24px;">Document complet homogénéisé</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div class="modal-bg" id="settings-modal" style="display:none" onclick="if(event.target===this)closeSettings()">
+  <div class="modal" style="max-width:520px;">
+    <div class="modal-head">⚙️ Paramètres <button class="btn btn-sm" onclick="closeSettings()">✕</button></div>
+    <div class="modal-body">
+      <div>
+        <label class="ml">Contexte de recherche</label>
+        <textarea id="settings-context" rows="5" placeholder="Ex : Je prépare une thèse sur l'isolation acoustique des double-parois en STL. Mon laboratoire travaille sur les méthodes intensimétriques. Je cherche les liens avec les techniques de mesure en champ diffus..." style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:10px;font-size:13px;color:var(--text);font-family:inherit;outline:none;resize:vertical;line-height:1.6;transition:border-color .15s;"
+          onfocus="this.style.borderColor='var(--border2)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        <div style="margin-top:6px;font-size:11.5px;color:var(--text3);line-height:1.6;">
+          Ce contexte est injecté dans la <strong style="color:var(--text2)">section 6</strong> de chaque synthèse IA.<br>
+          Les sections 1–5 restent purement factuelles. Les formules ne sont pas affectées.
+        </div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:6px;">Modèle IA actif</div>
+        <select id="settings-model-select" style="width:100%;background:var(--bg4);border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;font-size:13px;color:var(--text);font-family:inherit;outline:none;">
+          <option value="claude-sonnet-4-6">Claude Sonnet 4.6 ⚡ (recommandé)</option>
+          <option value="claude-haiku-4-5">Claude Haiku 4.5 🚀 (rapide)</option>
+          <option value="claude-opus-4-6">Claude Opus 4.6 🧠 (le plus précis)</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeSettings()">Annuler</button>
+      <button class="btn btn-accent" onclick="saveSettings()">✓ Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// Server API — persistence (refs + PDFs via /api/*)
+// ══════════════════════════════════════════════════════════════════
+async function savePdfIDB(id, buffer){
+  // Conversion par chunks pour éviter "too many arguments" sur les gros PDFs
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  const chunk = 8192;
+  for(let i = 0; i < bytes.length; i += chunk){
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  const b64 = btoa(binary);
+  await fetch(`/api/pdf/${id}`, {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({data: b64})
+  });
+}
+async function getPdfIDB(id){
+  const r = await fetch(`/api/pdf/${id}`);
+  if(!r.ok) return null;
+  const j = await r.json();
+  if(!j.data) return null;
+  const bin = atob(j.data);
+  const buf = new ArrayBuffer(bin.length);
+  const view = new Uint8Array(buf);
+  for(let i=0;i<bin.length;i++) view[i]=bin.charCodeAt(i);
+  return buf;
+}
+async function deletePdfIDB(id){
+  await fetch(`/api/pdf/${id}`, {method:'DELETE'});
+}
+async function hasPdf(id){
+  const r = await fetch(`/api/pdf/${id}`, {method:'HEAD'});
+  return r.ok;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Data
+// ══════════════════════════════════════════════════════════════════
+let refs = [];
+let nextId = 1;
+let activeId = null;
+let activeTab = 'pdf';
+let activeFilter = 'all';
+let pdfDoc = null, pdfPage = 1, pdfScale = 1.6;
+
+async function saveRefs(){
+  await fetch('/api/refs', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(refs)
+  });
+}
+async function loadRefs(){
+  try{
+    const r = await fetch('/api/refs');
+    if(r.ok){ refs = await r.json(); }
+  } catch(e){ refs = []; }
+  nextId = refs.length ? Math.max(...refs.map(r=>r.id)) + 1 : 1;
+}
+function toast(m,dur=2200){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),dur); }
+
+// ══════════════════════════════════════════════════════════════════
+// List rendering
+// ══════════════════════════════════════════════════════════════════
+function setFilter(f,el){ activeFilter=f; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); renderList(); }
+
+function getFiltered(){
+  const q=document.getElementById('search').value.toLowerCase();
+  return refs.filter(r=>{
+    const mf=activeFilter==='all'||r.status===activeFilter;
+    const ms=!q||[r.title,r.authors,r.journal,...(r.keywords||[])].some(s=>(s||'').toLowerCase().includes(q));
+    return mf&&ms;
+  });
+}
+
+async function renderList(){
+  const list=getFiltered();
+  document.getElementById('count-lbl').textContent=list.length+' réf.';
+  const el=document.getElementById('ref-list');
+  if(!list.length){el.innerHTML='<div class="empty-list">Aucune référence</div>';return;}
+  // Check PDF presence
+  const pdfFlags={};
+  for(const r of list){ pdfFlags[r.id]=await hasPdf(r.id); }
+  el.innerHTML=list.map(r=>`
+    <div class="ref-item${activeId===r.id?' active':''}" onclick="selectRef(${r.id})">
+      <div class="sdot dot-${r.status}"></div>
+      <div class="ri-body">
+        <div class="ri-title">${r.title}</div>
+        <div class="ri-authors">${r.authors||''}${r.year?' · '+r.year:''}</div>
+        <div class="ri-foot">
+          ${r.journal?`<span class="tag tag-j">${r.journal}</span>`:''}
+          ${pdfFlags[r.id]?'<span class="tag tag-pdf">PDF ✓</span>':''}
+          ${(r.synthesis||r.formulas)?'<span class="tag tag-ai">IA ✓</span>':''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Select & detail
+// ══════════════════════════════════════════════════════════════════
+function selectRef(id){
+  if(activeId && activeId!==id) saveNotesSilent(activeId);
+  activeId=id; activeTab='pdf'; pdfDoc=null; pdfPage=1;
+  renderList(); renderDetail();
+}
+
+function renderDetail(){
+  if(!activeId){ document.getElementById('welcome').style.display='flex'; document.getElementById('detail').style.display='none'; document.title='Biblio.'; return; }
+  document.getElementById('welcome').style.display='none';
+  const dv=document.getElementById('detail'); dv.style.display='flex';
+  const r=refs.find(x=>x.id===activeId);
+  document.getElementById('dhead-title').textContent=r.title||'Sans titre';
+  document.title=(r.title||'Sans titre')+' — Biblio.';
+  ['pdf','synth','formulas','info'].forEach(t=>{ document.getElementById('tbtn-'+t).classList.toggle('on',t===activeTab); });
+  renderTab();
+}
+
+function setTab(t){ saveNotesSilent(activeId); activeTab=t; renderDetail(); }
+
+function renderTab(){
+  const r=refs.find(x=>x.id===activeId);
+  const el=document.getElementById('tab-content');
+  if(activeTab==='pdf')      renderPdfTab(r,el);
+  else if(activeTab==='synth')    renderSynthTab(r,el);
+  else if(activeTab==='formulas') renderFormulasTab(r,el);
+  else if(activeTab==='info')     renderInfoTab(r,el);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// PDF Tab
+// ══════════════════════════════════════════════════════════════════
+function renderPdfTab(r,el){
+  hasPdf(r.id).then(has=>{
+    if(has){
+      el.innerHTML=`
+        <div class="pdf-toolbar">
+          <button class="btn btn-sm" onclick="pdfPrev()" title="Page précédente (←)">‹</button>
+          <input type="number" id="pp-input" value="${pdfPage}" min="1" onchange="goPage(this.value)" title="Numéro de page">
+          <span class="pdf-page-info" id="pp-total">/ —</span>
+          <button class="btn btn-sm" onclick="pdfNext()" title="Page suivante (→)">›</button>
+          <div class="sep-v"></div>
+          <button class="btn btn-sm" onclick="pdfZoomOut()" title="Dézoomer (−)">−</button>
+          <span class="pdf-zoom-label" id="zoom-label">${Math.round(pdfScale*100)}%</span>
+          <button class="btn btn-sm" onclick="pdfZoomIn()" title="Zoomer (+)">+</button>
+          <button class="btn btn-sm" onclick="pdfZoomFit()" title="Adapter à la fenêtre">⊡ Adapter</button>
+          <span style="font-size:10.5px;color:var(--text3);margin-left:2px" title="Ctrl+clic ou Ctrl+molette pour zoomer">Ctrl+🖱 zoom</span>
+          <div class="sep-v"></div>
+          <div style="flex:1"></div>
+          <button class="btn btn-sm" onclick="analyzePdf(${r.id})" style="color:var(--purple);border-color:rgba(167,139,250,.4);background:var(--purple-bg)" title="Analyser avec Ollama (gemma3:12b)">🤖 Analyser</button>
+          <button class="btn btn-sm" style="color:var(--text3)" onclick="removePdf(${r.id})" title="Retirer le PDF">✕ PDF</button>
+        </div>
+        <div class="pdf-wrap" id="pdf-wrap"><canvas id="pdf-canvas"></canvas></div>`;
+      loadAndRenderPdf(r.id);
+    } else {
+      el.innerHTML=`
+        <div class="pdf-drop" id="pdf-drop"
+          ondragover="event.preventDefault();this.classList.add('drag')"
+          ondragleave="this.classList.remove('drag')"
+          ondrop="dropPdf(event,${r.id})"
+          onclick="document.getElementById('pdf-file-in').click()">
+          <div class="pdf-drop-icon">📄</div>
+          <div class="pdf-drop-label">Déposer le PDF ici</div>
+          <div class="pdf-drop-sub">ou cliquer pour sélectionner un fichier</div>
+          <div class="pdf-drop-sub" style="margin-top:4px;font-size:11px;color:var(--text3);opacity:.7">Stocké localement dans IndexedDB · jamais envoyé à un serveur</div>
+          <input type="file" id="pdf-file-in" accept=".pdf" style="display:none" onchange="loadPdfFile(event,${r.id})">
+        </div>`;
+    }
+  });
+}
+
+function dropPdf(ev,id){ ev.preventDefault(); document.getElementById('pdf-drop')?.classList.remove('drag'); const f=ev.dataTransfer.files[0]; if(f&&f.type==='application/pdf') readAndSavePdf(f,id); }
+function loadPdfFile(ev,id){ const f=ev.target.files[0]; if(f) readAndSavePdf(f,id); }
+
+function readAndSavePdf(file,id){
+  toast('Chargement du PDF...');
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    await savePdfIDB(id,e.target.result);
+    const r=refs.find(x=>x.id===id);
+    r.hasPdf=true; saveRefs();
+    pdfPage=1; renderDetail(); renderList();
+    toast('PDF chargé ✓');
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+async function loadAndRenderPdf(id){
+  const buf=await getPdfIDB(id); if(!buf)return;
+  pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;
+  document.getElementById('pp-total').textContent='/ '+pdfDoc.numPages;
+  await pdfZoomFit();
+}
+
+async function renderPdfPage(){
+  if(!pdfDoc)return;
+  pdfPage=Math.max(1,Math.min(pdfPage,pdfDoc.numPages));
+  const inp=document.getElementById('pp-input'); if(inp) inp.value=pdfPage;
+  const zl=document.getElementById('zoom-label'); if(zl) zl.textContent=Math.round(pdfScale*100)+'%';
+  const page=await pdfDoc.getPage(pdfPage);
+  const vp=page.getViewport({scale:pdfScale});
+  const canvas=document.getElementById('pdf-canvas'); if(!canvas)return;
+  canvas.width=vp.width; canvas.height=vp.height;
+  await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+}
+
+async function pdfZoomFit(){
+  if(!pdfDoc)return;
+  const page=await pdfDoc.getPage(pdfPage);
+  const wrap=document.getElementById('pdf-wrap');
+  if(!wrap)return;
+  const vp0=page.getViewport({scale:1});
+  const available=wrap.clientWidth-48;
+  pdfScale=Math.max(0.5,Math.min(3,+(available/vp0.width).toFixed(2)));
+  renderPdfPage();
+}
+
+function pdfPrev(){ if(pdfPage>1){pdfPage--; renderPdfPage();} }
+function pdfNext(){ if(pdfDoc&&pdfPage<pdfDoc.numPages){pdfPage++; renderPdfPage();} }
+function goPage(v){ pdfPage=parseInt(v)||1; renderPdfPage(); }
+function pdfZoomIn(){ pdfScale=Math.min(3,+(pdfScale+0.15).toFixed(2)); renderPdfPage(); }
+function pdfZoomOut(){ pdfScale=Math.max(0.4,+(pdfScale-0.15).toFixed(2)); renderPdfPage(); }
+
+// Raccourcis clavier pour la navigation PDF
+let _wheelTimer=null;
+document.addEventListener('keydown',e=>{
+  if(!activeId||activeTab!=='pdf')return;
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') pdfNext();
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp') pdfPrev();
+  else if(e.key==='+'||e.key==='=') pdfZoomIn();
+  else if(e.key==='-') pdfZoomOut();
+});
+
+// Ctrl+clic sur le canvas : clic gauche = zoom +, clic droit = zoom −
+document.addEventListener('click',e=>{
+  if(!e.ctrlKey&&!e.metaKey)return;
+  if(!activeId||activeTab!=='pdf')return;
+  const canvas=document.getElementById('pdf-canvas');
+  if(!canvas||!canvas.contains(e.target))return;
+  e.preventDefault();
+  pdfZoomIn();
+  _flashZoom();
+});
+document.addEventListener('contextmenu',e=>{
+  if(!e.ctrlKey&&!e.metaKey)return;
+  if(!activeId||activeTab!=='pdf')return;
+  const canvas=document.getElementById('pdf-canvas');
+  if(!canvas||!canvas.contains(e.target))return;
+  e.preventDefault();
+  pdfZoomOut();
+  _flashZoom();
+});
+
+// Ctrl+molette sur le viewer = zoom (sans changer de page)
+document.addEventListener('wheel',e=>{
+  if(!activeId||activeTab!=='pdf')return;
+  const wrap=document.getElementById('pdf-wrap');
+  if(!wrap||!wrap.contains(e.target))return;
+  if(e.ctrlKey||e.metaKey){
+    e.preventDefault();
+    if(e.deltaY<0) pdfZoomIn(); else pdfZoomOut();
+    _flashZoom();
+    return;
+  }
+  // Sans Ctrl : changement de page aux extrêmes
+  const atBottom=wrap.scrollTop+wrap.clientHeight>=wrap.scrollHeight-4;
+  const atTop=wrap.scrollTop<=4;
+  if(e.deltaY>0&&atBottom){
+    e.preventDefault();
+    if(_wheelTimer)return;
+    _wheelTimer=setTimeout(()=>_wheelTimer=null,350);
+    pdfNext(); wrap.scrollTop=0;
+  } else if(e.deltaY<0&&atTop){
+    e.preventDefault();
+    if(_wheelTimer)return;
+    _wheelTimer=setTimeout(()=>_wheelTimer=null,350);
+    pdfPrev(); setTimeout(()=>{ const w=document.getElementById('pdf-wrap'); if(w) w.scrollTop=w.scrollHeight; },80);
+  }
+},{passive:false});
+
+// Flash visuel sur le label de zoom pour confirmer l'action
+function _flashZoom(){
+  const zl=document.getElementById('zoom-label');
+  if(!zl)return;
+  zl.style.transition='none';
+  zl.style.color='var(--accent)';
+  zl.style.fontWeight='600';
+  setTimeout(()=>{ zl.style.transition='color .4s,font-weight .4s'; zl.style.color=''; zl.style.fontWeight=''; },500);
+}
+
+async function removePdf(id){
+  if(!confirm('Retirer le PDF de cette référence ?'))return;
+  await deletePdfIDB(id);
+  refs.find(r=>r.id===id).hasPdf=false; saveRefs();
+  pdfDoc=null; renderDetail(); renderList(); toast('PDF retiré');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// AI analysis — texte extrait localement par PDF.js, puis envoyé à Claude via Puter.js
+// Gratuit, sans clé API, sans serveur (modèle "User-Pays" de Puter)
+// ══════════════════════════════════════════════════════════════════
+function getPuterModel(){
+  return document.getElementById('puter-model-select')?.value || 'claude-sonnet-4-6';
+}
+
+async function extractTextFromPdf(buf){
+  const loadingTask=pdfjsLib.getDocument({data:buf});
+  const doc=await loadingTask.promise;
+  const totalPages=doc.numPages;
+  const maxPages=Math.min(totalPages,40);
+  const parts=[];
+  for(let p=1;p<=maxPages;p++){
+    const page=await doc.getPage(p);
+    const content=await page.getTextContent();
+    parts.push(content.items.map(i=>i.str).join(' '));
+  }
+  if(totalPages>maxPages) parts.push(`[… ${totalPages-maxPages} pages supplémentaires non incluses]`);
+  return parts.join('\n\n--- Page suivante ---\n\n');
+}
+
+async function analyzePdf(id){
+  const buf=await getPdfIDB(id); if(!buf){ toast('PDF non disponible'); return; }
+
+  saveNotesSilent(id); activeTab='synth'; renderDetail();
+  const el=document.getElementById('tab-content');
+  el.innerHTML=`<div class="notes-area"><div class="ai-loading"><div class="spinner"></div>Extraction du texte (PDF.js)…</div></div>`;
+
+  // ── Étape 1 : extraction locale du texte ──
+  let pdfText;
+  try{ pdfText=await extractTextFromPdf(buf); }
+  catch(e){ toast('Erreur extraction PDF : '+e.message, 4000); renderDetail(); return; }
+
+  const MAX_CHARS=60000;
+  pdfText=pdfText
+    .replace(/\r\n/g,'\n').replace(/\r/g,'\n')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'')
+    .replace(/[\uD800-\uDFFF]/g,'');
+  if(pdfText.length>MAX_CHARS) pdfText=pdfText.slice(0,MAX_CHARS)+'\n\n[… texte tronqué]';
+
+  const r=refs.find(x=>x.id===id);
+  const model=getPuterModel();
+
+  // ── Étape 2 : streaming via Puter.js ──
+  el.innerHTML=`<div class="notes-area">
+    <div class="ai-loading" id="ai-status"><div class="spinner"></div>Connexion à Claude (${model}) via Puter.js…</div>
+    <div class="ai-box" id="ai-stream-box" style="display:none;margin-top:10px;"></div>
+  </div>`;
+
+  const prompt =
+    'Tu es un assistant expert en recherche scientifique. ' +
+    'Analyse l\'article ci-dessous et réponds UNIQUEMENT avec un objet JSON valide, sans balises markdown autour du JSON, sans texte avant ni après. ' +
+    'Clés requises : ' +
+    'title (string), authors (string "Nom A., Nom B."), year (number|null), ' +
+    'journal (string|null), doi (string|null), keywords (array 5-8 strings), ' +
+    'synthesis (string, synthèse EN MARKDOWN en français, 6 sections avec titres ## : ' +
+    '## 1. Contexte & objectif, ## 2. Méthodologie, ## 3. Résultats, ## 4. Discussion, ## 5. Limites, ' +
+    '## 6. Pertinence pour le projet' + (getContext() ? ` (contexte : ${getContext()})` : '') + '. ' +
+    'Sections 1 à 5 : STRICTEMENT FACTUELLES, 3 à 5 phrases chacune. ' +
+    'Section 6 : pertinence directe par rapport au contexte fourni, points de connexion concrets. ' +
+    'Utilise **gras** pour les termes clés.), ' +
+    'formulas (string, équations LaTeX entre $$ $$, chacune précédée de // description, UNIQUEMENT les équations présentes dans l\'article, vide si aucune). ' +
+    'TEXTE DE L\'ARTICLE :\n\n' + pdfText;
+
+  try{
+    const statusEl=document.getElementById('ai-status');
+    const streamBox=document.getElementById('ai-stream-box');
+
+    const response = await puter.ai.chat(prompt, {model: model, stream: true});
+    if(statusEl) statusEl.innerHTML=`<div class="spinner"></div>Génération en cours…`;
+    if(streamBox) streamBox.style.display='block';
+
+    let accumulated='';
+    for await (const part of response){
+      const text = part?.text || '';
+      accumulated += text;
+      if(streamBox) streamBox.textContent = accumulated;
+    }
+
+    if(statusEl) statusEl.style.display='none';
+
+    // ── Parsing JSON final ──
+    const raw=accumulated.replace(/```json|```/g,'').trim();
+    let parsed;
+    try{ parsed=JSON.parse(raw); }
+    catch{
+      const m=raw.match(/\{[\s\S]*\}/);
+      try{ parsed=m?JSON.parse(m[0]):null; } catch{ parsed=null; }
+      if(!parsed){ parsed={synthesis:raw,formulas:'',title:r.title,authors:r.authors,year:r.year,journal:r.journal,doi:r.doi,keywords:r.keywords}; }
+    }
+
+    // Auto-remplir les métadonnées si elles étaient vides
+    if(parsed.title && (!r.title||r.title==='')) r.title=parsed.title;
+    if(parsed.authors && (!r.authors||r.authors==='')) r.authors=parsed.authors;
+    if(parsed.year && !r.year) r.year=parsed.year;
+    if(parsed.journal && (!r.journal||r.journal==='')) r.journal=parsed.journal;
+    if(parsed.doi && (!r.doi||r.doi==='')) r.doi=parsed.doi;
+    if(parsed.keywords?.length && (!r.keywords||r.keywords.length===0)) r.keywords=parsed.keywords;
+    r.synthesis=parsed.synthesis||'';
+    r.formulas=parsed.formulas||'';
+
+    saveRefs(); renderDetail(); renderList();
+    toast('✓ Analyse Claude terminée (via Puter.js)');
+  } catch(e){
+    toast('Erreur Puter.js : '+e.message, 5000); renderDetail();
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Synthesis tab — markdown rendered + edit toggle
+// ══════════════════════════════════════════════════════════════════
+let synthMode = 'render'; // 'render' | 'edit'
+
+function renderSynthTab(r, el) {
+  el.innerHTML = `
+    <div class="notes-area">
+      <div class="notes-toolbar">
+        <span class="label">Synthèse</span>
+        <div style="flex:1"></div>
+        <div style="display:flex;gap:4px;background:var(--bg4);border-radius:6px;padding:2px;">
+          <button class="btn btn-sm" id="sm-render" onclick="setSynthMode('render')" style="${synthMode==='render'?'background:var(--bg5);color:var(--text)':''}">👁 Aperçu</button>
+          <button class="btn btn-sm" id="sm-edit"   onclick="setSynthMode('edit')"   style="${synthMode==='edit'?'background:var(--bg5);color:var(--text)':''}">✏️ Éditer</button>
+        </div>
+        <button class="btn btn-sm" onclick="saveSynth(${r.id})">💾 Sauvegarder</button>
+        <button class="btn btn-sm" onclick="openExportPdf()" title="Exporter en PDF">⬇ PDF</button>
+        ${r.hasPdf?`<button class="btn btn-sm" style="color:var(--purple);border-color:rgba(167,139,250,.4);background:var(--purple-bg)" onclick="analyzePdf(${r.id})">🤖 Regénérer</button>`:''}
+      </div>
+      <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0;">
+        <textarea class="ta" id="synth-ta" style="display:${synthMode==='edit'?'flex':'none'}">${(r.synthesis||'').replace(/</g,'&lt;')}</textarea>
+        <div class="notes-right" id="synth-render" style="display:${synthMode==='render'?'flex':'none'};flex-direction:column;">${renderMd(r.synthesis||'<span style="color:var(--text3);font-size:12px">Aucune synthèse — utilisez 🤖 ou écrivez en Markdown.</span>')}</div>
+      </div>
+    </div>`;
+}
+
+function setSynthMode(mode){
+  synthMode = mode;
+  const ta = document.getElementById('synth-ta');
+  const rv = document.getElementById('synth-render');
+  const btnR = document.getElementById('sm-render');
+  const btnE = document.getElementById('sm-edit');
+  if(mode === 'edit'){
+    if(ta) ta.style.display='flex';
+    if(rv) rv.style.display='none';
+    if(btnR) btnR.style.background=''; if(btnR) btnR.style.color='';
+    if(btnE) btnE.style.background='var(--bg5)'; if(btnE) btnE.style.color='var(--text)';
+  } else {
+    if(ta) ta.style.display='none';
+    if(rv){ rv.style.display='flex'; rv.style.flexDirection='column'; }
+    // sync textarea → rendered view
+    const r = refs.find(x=>x.id===activeId);
+    const cur = document.getElementById('synth-ta')?.value;
+    if(cur !== undefined && r) r.synthesis = cur;
+    if(rv) rv.innerHTML = renderMd(r?.synthesis || '');
+    if(btnE) btnE.style.background=''; if(btnE) btnE.style.color='';
+    if(btnR) btnR.style.background='var(--bg5)'; if(btnR) btnR.style.color='var(--text)';
+  }
+}
+
+function renderMd(text){
+  if(!text) return '<span style="color:var(--text3);font-size:12px">Aucune synthèse.</span>';
+  if(typeof marked === 'undefined') return `<pre style="white-space:pre-wrap;font-size:13px">${text}</pre>`;
+  return marked.parse(text);
+}
+
+function saveSynth(id){
+  const ta = document.getElementById('synth-ta');
+  if(!ta) return;
+  refs.find(r=>r.id===id).synthesis = ta.value;
+  saveRefs(); toast('Sauvegardé ✓');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Formulas tab — view mode (both/render/code) + PDF export
+// ══════════════════════════════════════════════════════════════════
+let formulasView = 'both'; // 'both' | 'render' | 'code'
+
+function renderFormulasTab(r, el){
+  el.innerHTML = `
+    <div class="notes-area">
+      <div class="notes-toolbar">
+        <span class="label">Formules & équations (LaTeX)</span>
+        <div style="flex:1"></div>
+        <div style="display:flex;gap:4px;background:var(--bg4);border-radius:6px;padding:2px;">
+          <button class="btn btn-sm fv-btn" id="fv-both"   onclick="setFormulasView('both')"   style="${formulasView==='both'?'background:var(--bg5);color:var(--text)':''}">⇔ Les deux</button>
+          <button class="btn btn-sm fv-btn" id="fv-render" onclick="setFormulasView('render')" style="${formulasView==='render'?'background:var(--bg5);color:var(--text)':''}">👁 Rendu</button>
+          <button class="btn btn-sm fv-btn" id="fv-code"   onclick="setFormulasView('code')"   style="${formulasView==='code'?'background:var(--bg5);color:var(--text)':''}">{ } Code</button>
+        </div>
+        <button class="btn btn-sm" onclick="saveNotes(${r.id},'formulas');updateMathPreview()">💾 Sauvegarder</button>
+        <button class="btn btn-sm" onclick="openExportPdf()" title="Exporter en PDF">⬇ PDF</button>
+        ${r.hasPdf?`<button class="btn btn-sm" style="color:var(--purple);border-color:rgba(167,139,250,.4);background:var(--purple-bg)" onclick="analyzePdf(${r.id})">🤖 Extraire</button>`:''}
+      </div>
+      <div class="notes-split" id="formulas-split">
+        <div class="notes-left" id="fv-code-col" style="display:${formulasView!=='render'?'flex':'none'}">
+          <div style="font-size:11px;color:var(--text3)">LaTeX — ex: <code style="font-family:JetBrains Mono,monospace;font-size:11px">$$E = mc^2$$</code></div>
+          <textarea class="ta" id="notes-ta" oninput="updateMathPreview()" placeholder="$$\\frac{\\partial^2 w}{\\partial t^2} + \\frac{D}{\\rho h}\\nabla^4 w = 0$$">${(r.formulas||'').replace(/</g,'&lt;')}</textarea>
+        </div>
+        <div class="notes-left" id="fv-render-col" style="display:${formulasView!=='code'?'flex':'none'}">
+          <div style="font-size:11px;color:var(--text3)">Aperçu rendu</div>
+          <div class="notes-right" id="math-preview">${r.formulas||'<span style="color:var(--text3);font-size:12px">Écrivez des formules LaTeX à gauche...</span>'}</div>
+        </div>
+      </div>
+    </div>`;
+  updateMathPreview();
+}
+
+function setFormulasView(mode){
+  formulasView = mode;
+  const cc = document.getElementById('fv-code-col');
+  const rc = document.getElementById('fv-render-col');
+  if(cc) cc.style.display = mode!=='render' ? 'flex' : 'none';
+  if(rc) rc.style.display = mode!=='code'   ? 'flex' : 'none';
+  ['both','render','code'].forEach(m=>{
+    const b = document.getElementById('fv-'+m);
+    if(b){ b.style.background = m===mode?'var(--bg5)':''; b.style.color = m===mode?'var(--text)':''; }
+  });
+}
+
+
+function updateMathPreview(){
+  const ta=document.getElementById('notes-ta');
+  const prev=document.getElementById('math-preview');
+  if(!ta||!prev)return;
+  prev.innerHTML=ta.value||'<span style="color:var(--text3);font-size:12px">Aperçu...</span>';
+  if(window.MathJax){ MathJax.typesetPromise([prev]).catch(()=>{}); }
+}
+
+function saveNotesSilent(id){
+  if(!id) return;
+  const r = refs.find(x=>x.id===id); if(!r) return;
+  if(activeTab==='synth'){
+    const ta = document.getElementById('synth-ta'); if(ta){ r.synthesis=ta.value; saveRefs(); }
+  } else if(activeTab==='formulas'){
+    const ta = document.getElementById('notes-ta'); if(ta){ r.formulas=ta.value; saveRefs(); }
+  }
+}
+function saveNotes(id,field){
+  const ta=document.getElementById('notes-ta'); if(!ta)return;
+  refs.find(r=>r.id===id)[field]=ta.value; saveRefs(); toast('Sauvegardé ✓');
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Info tab
+// ══════════════════════════════════════════════════════════════════
+function renderInfoTab(r,el){
+  el.innerHTML=`
+    <div class="info-area">
+      <div class="if"><label>Statut</label>
+        <div class="status-row">
+          <button class="ssel${r.status==='unread'?' on-unread':''}" onclick="setStatus(${r.id},'unread')">Non lu</button>
+          <button class="ssel${r.status==='read'?' on-read':''}" onclick="setStatus(${r.id},'read')">Lu</button>
+          <button class="ssel${r.status==='cited'?' on-cited':''}" onclick="setStatus(${r.id},'cited')">Cité</button>
+        </div>
+      </div>
+      <div class="if"><label>Titre</label><input type="text" value="${(r.title||'').replace(/"/g,'&quot;')}" onchange="updF(${r.id},'title',this.value)"></div>
+      <div class="if2">
+        <div class="if"><label>Auteurs</label><input type="text" value="${(r.authors||'').replace(/"/g,'&quot;')}" onchange="updF(${r.id},'authors',this.value)"></div>
+        <div class="if"><label>Année</label><input type="number" value="${r.year||''}" onchange="updF(${r.id},'year',parseInt(this.value)||null)"></div>
+      </div>
+      <div class="if2">
+        <div class="if"><label>Journal</label><input type="text" value="${(r.journal||'').replace(/"/g,'&quot;')}" onchange="updF(${r.id},'journal',this.value)"></div>
+        <div class="if"><label>DOI</label><input type="text" value="${(r.doi||'').replace(/"/g,'&quot;')}" onchange="updF(${r.id},'doi',this.value)"></div>
+      </div>
+      ${r.doi?`<div class="if"><a href="https://doi.org/${r.doi}" target="_blank" style="font-size:12px;color:var(--accent);text-decoration:none">↗ Ouvrir le DOI dans le navigateur</a></div>`:''}
+      <div class="if"><label>Mots-clés</label><input type="text" value="${(r.keywords||[]).join(', ')}" onchange="updF(${r.id},'keywords',this.value.split(',').map(k=>k.trim()).filter(Boolean))"></div>
+      <div class="if"><label>Entrée BibTeX</label><div class="bib-box">${toBibtex(r).replace(/</g,'&lt;')}</div></div>
+    </div>`;
+}
+
+function setStatus(id,s){ refs.find(r=>r.id===id).status=s; saveRefs(); renderList(); renderDetail(); }
+function updF(id,field,val){ refs.find(r=>r.id===id)[field]=val; saveRefs(); renderList(); if(field==='title') document.getElementById('dhead-title').textContent=val; }
+function deleteRef(id){ if(!confirm('Supprimer ?'))return; deletePdfIDB(id); refs=refs.filter(r=>r.id!==id); activeId=null; saveRefs(); renderList(); renderDetail(); toast('Supprimé'); }
+
+// ══════════════════════════════════════════════════════════════════
+// Add modal
+// ══════════════════════════════════════════════════════════════════
+function openAdd(){ document.getElementById('add-modal').style.display='flex'; setTimeout(()=>document.getElementById('m-title').focus(),50); }
+function closeAdd(){ document.getElementById('add-modal').style.display='none'; }
+function addRef(){
+  const title=document.getElementById('m-title').value.trim(); if(!title){toast('Titre requis');return;}
+  const r={id:nextId++,title,authors:document.getElementById('m-authors').value.trim(),journal:document.getElementById('m-journal').value.trim(),year:parseInt(document.getElementById('m-year').value)||null,doi:document.getElementById('m-doi').value.trim(),keywords:document.getElementById('m-kw').value.split(',').map(k=>k.trim()).filter(Boolean),status:document.getElementById('m-status').value,synthesis:'',formulas:'',hasPdf:false};
+  refs.push(r); saveRefs(); renderList(); closeAdd(); selectRef(r.id); toast('Référence ajoutée');
+  ['m-title','m-authors','m-journal','m-year','m-doi','m-kw'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('m-status').value='unread';
+}
+
+// ══════════════════════════════════════════════════════════════════
+// BibTeX / LaTeX
+// ══════════════════════════════════════════════════════════════════
+function toBibtex(r){
+  const key=((r.authors||'Author').split(',')[0].trim().split(' ').pop()+(r.year||'')+(r.title||'').split(' ')[0]).replace(/[^a-zA-Z0-9]/g,'');
+  const type=(r.journal||'').toLowerCase().includes('iso')||(r.journal||'').toLowerCase().includes('norme')?'techreport':'article';
+  return `@${type}{${key},\n  author  = {${r.authors||''}},\n  title   = {${r.title||''}},\n`+(r.journal?`  journal = {${r.journal}},\n`:'')+(r.year?`  year    = {${r.year}},\n`:'')+(r.doi?`  doi     = {${r.doi}},\n`:'')+`}`;
+}
+function openLatex(){ document.getElementById('bib-content').textContent=refs.map(toBibtex).join('\n\n'); document.getElementById('latex-modal').style.display='flex'; }
+function copyBib(){ navigator.clipboard.writeText(refs.map(toBibtex).join('\n\n')).then(()=>toast('Copié !')); }
+function downloadBib(){ const b=new Blob([refs.map(toBibtex).join('\n\n')],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='references.bib'; a.click(); toast('references.bib téléchargé'); }
+
+// ══════════════════════════════════════════════════════════════════
+// JSON import/export
+// ══════════════════════════════════════════════════════════════════
+function exportJSON(){ const b=new Blob([JSON.stringify(refs,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='biblio.json'; a.click(); toast('Exporté'); }
+function importClick(){ document.getElementById('import-file').click(); }
+function importJSON(e){ const f=e.target.files[0]; if(!f)return; const rd=new FileReader(); rd.onload=ev=>{try{refs=JSON.parse(ev.target.result); nextId=Math.max(0,...refs.map(r=>r.id))+1; saveRefs(); renderList(); toast('Import réussi');}catch{toast('Erreur JSON');}}; rd.readAsText(f); e.target.value=''; }
+
+// ══════════════════════════════════════════════════════════════════
+// Init
+// ══════════════════════════════════════════════════════════════════
+
+// Puter auth — contournement popup Firefox/uBlock
+// On ouvre l'auth dans un NOUVEL ONGLET au lieu d'un popup bloqué
+function puterLogin(){
+  // Tenter d'abord via puter.js natif (si pas bloqué)
+  if(typeof puter !== 'undefined'){
+    puter.auth.signIn()
+      .then(()=>{ checkPuterAuth(); })
+      .catch(()=>{
+        // Si bloqué → ouvrir dans un nouvel onglet
+        window.open('https://puter.com/signin', '_blank');
+        toast('Connectez-vous sur Puter.com, puis revenez ici et rechargez la page.', 6000);
+      });
+  } else {
+    window.open('https://puter.com/signin', '_blank');
+    toast('Connectez-vous sur Puter.com, puis revenez ici et rechargez la page.', 6000);
+  }
+}
+
+async function checkPuterAuth(){
+  const btn = document.getElementById('puter-auth-btn');
+  if(typeof puter === 'undefined'){ if(btn){btn.textContent='🔑 Puter'; btn.style.color='';} return; }
+  try{
+    // isSignedIn() est synchrone dans Puter.js CDN
+    const signedIn = puter.auth.isSignedIn();
+    if(signedIn){
+      // getUser() est une Promise
+      const user = await puter.auth.getUser();
+      if(btn){
+        btn.textContent = '✓ ' + (user?.username || 'Puter');
+        btn.style.color = 'var(--green)';
+        btn.style.borderColor = 'rgba(74,222,128,.4)';
+        btn.title = 'Connecté — cliquer pour se déconnecter';
+        btn.onclick = puterLogout;
+      }
+    } else {
+      if(btn){ btn.textContent='🔑 Puter'; btn.style.color=''; btn.style.borderColor=''; btn.onclick=puterLogin; }
+    }
+  } catch(e){
+    if(btn){ btn.textContent='🔑 Puter'; btn.style.color=''; }
+  }
+}
+
+function puterLogout(){
+  puter.auth.signOut().then(()=>{ checkPuterAuth(); toast('Déconnecté de Puter'); }).catch(()=>{});
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Export PDF — synthèse, formules, ou les deux
+// ══════════════════════════════════════════════════════════════════
+function openExportPdf(){
+  const r = refs.find(x=>x.id===activeId); if(!r){ toast('Aucune référence sélectionnée'); return; }
+  document.getElementById('export-modal').style.display='flex';
+}
+function closeExportPdf(){ document.getElementById('export-modal').style.display='none'; }
+
+function doExportPdf(mode){
+  const r = refs.find(x=>x.id===activeId); if(!r) return;
+  closeExportPdf();
+  const title   = (r.title||'Sans titre').replace(/</g,'&lt;');
+  const authors = (r.authors||'').replace(/</g,'&lt;');
+  const year    = r.year||'';
+  let synthHtml = '';
+  if((mode==='synth'||mode==='both') && r.synthesis){
+    const md = typeof marked!=='undefined' ? marked.parse(r.synthesis) : '<pre>'+r.synthesis.replace(/</g,'&lt;')+'</pre>';
+    synthHtml = '<section class="block"><h2>Synthèse</h2><div class="synth-body">'+md+'</div></section>';
+  }
+  let formulasHtml = '';
+  if((mode==='formulas'||mode==='both') && r.formulas){
+    const lines = r.formulas.split('\n').map(l=>{
+      if(l.startsWith('//')) return '<p class="fcomment">'+l.slice(2).trim()+'</p>';
+      if(l.trim()) return '<div class="fline">'+l.replace(/</g,'&lt;')+'</div>';
+      return '<br>';
+    }).join('');
+    formulasHtml = '<section class="block"><h2>Formules &amp; équations</h2><div class="formulas-body">'+lines+'</div></section>';
+  }
+  if(!synthHtml && !formulasHtml){ toast('Aucun contenu à exporter'); return; }
+
+  const html = `<!DOCTYPE html><html lang="fr"><head>
+<meta charset="UTF-8"><title>${title}</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\\\(','\\\\)']],displayMath:[['$$','$$'],['\\\\[','\\\\]']]},startup:{typeset:false}};<\/script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"><\/script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:Georgia,serif;color:#111;max-width:780px;margin:0 auto;padding:32px 40px;font-size:13.5px;line-height:1.8;}
+.cover{border-bottom:2px solid #222;padding-bottom:16px;margin-bottom:28px;}
+.cover h1{font-size:18px;font-weight:700;margin-bottom:6px;line-height:1.4;}
+.cover .meta{font-size:12px;color:#555;}
+.block{margin-bottom:32px;}
+.block>h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#333;border-bottom:1px solid #ccc;padding-bottom:4px;margin-bottom:14px;}
+.synth-body h2{font-size:13.5px;font-weight:700;color:#1a1a6e;margin:16px 0 6px;border:none;padding:0;text-transform:none;letter-spacing:0;}
+.synth-body p{margin-bottom:9px;}
+.synth-body ul,.synth-body ol{margin:0 0 9px 20px;}
+.synth-body strong{font-weight:700;}
+.fcomment{font-style:italic;color:#555;font-size:12px;margin:14px 0 4px;}
+.fline{margin:8px 0;text-align:center;}
+@media print{body{padding:20px 28px;}}
+</style></head><body>
+<div class="cover"><h1>${title}</h1><div class="meta">${authors}${year?' · '+year:''}</div></div>
+${synthHtml}
+${formulasHtml}
+<script>window.addEventListener('load',()=>{ MathJax.typesetPromise().then(()=>setTimeout(()=>window.print(),700)); });<\/script>
+</body></html>`;
+
+  // Blob URL — contourne le blocage popup de Firefox
+  const blob = new Blob([html], {type: 'text/html'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.target   = '_blank';
+  a.rel      = 'noopener';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(()=> URL.revokeObjectURL(url), 10000);
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Settings — contexte de recherche + modèle
+// ══════════════════════════════════════════════════════════════════
+function getContext(){ return localStorage.getItem('biblio-context')||''; }
+function getSettingsModel(){ return localStorage.getItem('biblio-model')||'claude-sonnet-4-6'; }
+
+function openSettings(){
+  document.getElementById('settings-context').value = getContext();
+  const ms = document.getElementById('settings-model-select');
+  if(ms) ms.value = getSettingsModel();
+  // Sync avec le select de la topbar
+  const ts = document.getElementById('puter-model-select');
+  if(ts && ms) ms.value = ts.value;
+  document.getElementById('settings-modal').style.display='flex';
+  setTimeout(()=>document.getElementById('settings-context').focus(),50);
+}
+function closeSettings(){ document.getElementById('settings-modal').style.display='none'; }
+function saveSettings(){
+  const ctx = document.getElementById('settings-context').value.trim();
+  const model = document.getElementById('settings-model-select').value;
+  localStorage.setItem('biblio-context', ctx);
+  localStorage.setItem('biblio-model', model);
+  // Sync topbar select
+  const ts = document.getElementById('puter-model-select');
+  if(ts) ts.value = model;
+  closeSettings();
+  toast('✓ Paramètres sauvegardés');
+}
+
+// Override getPuterModel to use settings
+function getPuterModel(){
+  const allowed = new Set(['claude-sonnet-4-6','claude-haiku-4-5','claude-opus-4-6']);
+  const stored = localStorage.getItem('biblio-model');
+  const selected = document.getElementById('puter-model-select')?.value;
+  const fallback = 'claude-sonnet-4-6';
+
+  const candidate = stored || selected || fallback;
+  if(allowed.has(candidate)) return candidate;
+
+  localStorage.setItem('biblio-model', fallback);
+  const ts = document.getElementById('puter-model-select');
+  if(ts) ts.value = fallback;
+  return fallback;
+}
+
+// ══════════════════════════════════════════════════════════════════
+// Init
+// ══════════════════════════════════════════════════════════════════
+loadRefs().then(()=>{ renderList(); checkPuterAuth(); });
+</script>
+</body>
+</html>
